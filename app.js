@@ -93,7 +93,8 @@ const serviceTrack = document.querySelector(".service-track");
 const tickerToggle = document.querySelector(".ticker-toggle");
 const tickerGroup = document.createElement("ul");
 tickerGroup.className = "ticker-group";
-for (const [name] of services) {
+const tickerNames = ["JCB machine hire", ...services.map(([name]) => name), "On-site supervision"];
+for (const name of tickerNames) {
   const item = document.createElement("li");
   item.textContent = name;
   tickerGroup.append(item);
