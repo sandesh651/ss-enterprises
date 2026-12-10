@@ -90,7 +90,6 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   }
 }
 const serviceTrack = document.querySelector(".service-track");
-const tickerToggle = document.querySelector(".ticker-toggle");
 const tickerGroup = document.createElement("ul");
 tickerGroup.className = "ticker-group";
 const tickerNames = ["JCB machine hire", ...services.map(([name]) => name), "On-site supervision"];
@@ -102,11 +101,6 @@ for (const name of tickerNames) {
 const repeatGroup = tickerGroup.cloneNode(true);
 repeatGroup.setAttribute("aria-hidden", "true");
 serviceTrack.append(tickerGroup, repeatGroup);
-tickerToggle.addEventListener("click", () => {
-  const paused = serviceTrack.classList.toggle("is-paused");
-  tickerToggle.textContent = paused ? "▶" : "Ⅱ";
-  tickerToggle.setAttribute("aria-label", paused ? "Resume service ticker" : "Pause service ticker");
-});
 if ("IntersectionObserver" in window) {
   const servicePhotos = document.querySelectorAll(".service-img");
   servicePhotos.forEach((photo, index) => {

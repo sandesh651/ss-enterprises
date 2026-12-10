@@ -198,14 +198,12 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 .ticker-group { list-style: none; display: flex; align-items: center; justify-content: space-around; flex: none; min-width: 100vw; margin: 0; padding: 0; }
 .ticker-group li { white-space: nowrap; text-transform: uppercase; padding: 20px 16px; }
 .ticker-group li::after { content: "✳"; margin-left: 32px; }
-.service-track.is-paused, .service-strip:hover .service-track { animation-play-state: paused; }
-.ticker-toggle { position: absolute; right: 0; inset-block: 0; width: 44px; border: 0; background: var(--yellow); color: #20261f; cursor: pointer; }
 @keyframes service-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .service-track { width: 100%; animation: none; }
   .ticker-group { min-width: 0; flex: 1; flex-wrap: wrap; }
   .ticker-group li { padding: 8px 10px; }
-  .ticker-group li::after, .ticker-group[aria-hidden], .ticker-toggle { display: none; }
+  .ticker-group li::after, .ticker-group[aria-hidden] { display: none; }
 }
 @media (max-width: 600px) {
   .hero-shade { background: linear-gradient(90deg,#101914e0,#10191440),linear-gradient(0deg,#10191495,transparent 65%); }
