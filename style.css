@@ -253,3 +253,10 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .film-copy > .button { margin-top: 12px; }
   .film-copy .film-caption:not(.eyebrow) { bottom: 20px; }
 }
+@media (max-width: 600px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .service-card { min-width: 0; display: flex; flex-direction: column; }
+  .service-card h3 { font-size: clamp(22px, 5.7vw, 30px); }
+  .service-card p { font-size: 14px; }
+  .service-card a { align-self: flex-start; margin-top: auto; }
+}
