@@ -207,3 +207,14 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .ticker-group li { padding: 8px 10px; }
   .ticker-group li::after, .ticker-group[aria-hidden], .ticker-toggle { display: none; }
 }
+@media (max-width: 600px) {
+  .hero-shade { background: linear-gradient(90deg,#101914e0,#10191440),linear-gradient(0deg,#10191495,transparent 65%); }
+  .hero-content > p:not(.eyebrow) { max-width: 33ch; }
+  .service-card { padding-bottom: 20px; }
+  .service-card .service-img { aspect-ratio: 16 / 9; }
+  .film::before { background: linear-gradient(145deg,#10180ed9,transparent 64%); }
+  .quote .contact-details { gap: 10px 16px; }
+  .quote .contact-details p { font-size: 14px; }
+  .faq summary { padding-block: 3px; }
+  footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
