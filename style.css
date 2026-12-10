@@ -222,4 +222,3 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 .service-card .service-img img { transition: opacity 700ms ease, transform 700ms ease; }
 .service-img .service-alt { position: absolute; inset: 0; opacity: 0; }
 .service-img.show-alternate .service-alt { opacity: 1; }
-.service-photo-toggle { position: absolute; right: 8px; bottom: 8px; min-width: 44px; min-height: 44px; border: 1px solid #fff8; background: #20261fe8; color: white; border-radius: 3px; cursor: pointer; font-size: 13px; }
