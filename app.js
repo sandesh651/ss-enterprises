@@ -89,3 +89,20 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     });
   }
 }
+const serviceTrack = document.querySelector(".service-track");
+const tickerToggle = document.querySelector(".ticker-toggle");
+const tickerGroup = document.createElement("ul");
+tickerGroup.className = "ticker-group";
+for (const [name] of services) {
+  const item = document.createElement("li");
+  item.textContent = name;
+  tickerGroup.append(item);
+}
+const repeatGroup = tickerGroup.cloneNode(true);
+repeatGroup.setAttribute("aria-hidden", "true");
+serviceTrack.append(tickerGroup, repeatGroup);
+tickerToggle.addEventListener("click", () => {
+  const paused = serviceTrack.classList.toggle("is-paused");
+  tickerToggle.textContent = paused ? "▶" : "Ⅱ";
+  tickerToggle.setAttribute("aria-label", paused ? "Resume service ticker" : "Pause service ticker");
+});
