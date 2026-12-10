@@ -1,5 +1,5 @@
 const services=[['Excavation & foundations','Ground preparation for building foundations, pits and site excavation.','excavation'],['Trenching & drainage','Trenches for drainage and utility work, with scope agreed for the site.','trenching'],['Backfilling & levelling','Move earth back into place and prepare the site for its next stage.','levelling'],['Soil loading & shifting','Load loose material into trucks and shift soil around your worksite.','loading'],['Site clearing','Prepare accessible work areas by moving loose earth and site material.','clearing'],['Demolition','Enquire about taking down masonry walls and clearing demolition debris, with the scope agreed for your site.','demolition']];
-document.querySelector('#service-grid').innerHTML=services.map(([title,copy,img])=>`<article class="service-card"><div class="service-img"><img src="assets/${img}.png" alt="AI-generated illustration: ${title}" loading="lazy"></div><h3>${title}</h3><p>${copy}</p><a href="#enquiry" data-service="${title}">Discuss this service</a></article>`).join('');
+document.querySelector('#service-grid').innerHTML=services.map(([title,copy,img])=>`<article class="service-card"><div class="service-img"><img src="assets/${img}.png" alt="AI-generated illustration: ${title}" loading="lazy"><img class="service-alt" src="assets/${img}-alternate.webp" alt="" loading="lazy"><button class="service-photo-toggle" type="button" aria-label="Switch photo for ${title}" aria-pressed="false">1 / 2</button></div><h3>${title}</h3><p>${copy}</p><a href="#enquiry" data-service="${title}">Discuss this service</a></article>`).join('');
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const select=document.querySelector('[name="service"]');const opt=[...select.options].find(x=>x.value===a.dataset.service);select.value=opt?opt.value:'JCB machine hire'}));
 const motion={checked:matchMedia("(prefers-reduced-motion: reduce)").matches};
 let downloadUrl;document.querySelector('#enquiry-form').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.target);const message=`PROJECT ENQUIRY\n\nName: ${data.get('name')}\nPhone: ${data.get('phone')}\nSite: ${data.get('location')}\nService: ${data.get('service')}\nExpected start: ${data.get('date')||'To discuss'}\n\nWork details:\n${data.get('message')||'To discuss'}\n\nPlease confirm availability, equipment, pricing and contract terms.`;document.querySelector('#summary').textContent=message;document.querySelector('#enquiry-result').hidden=false;if(downloadUrl)URL.revokeObjectURL(downloadUrl);downloadUrl=URL.createObjectURL(new Blob([message],{type:'text/plain'}));document.querySelector('#download').href=downloadUrl;document.querySelector('#enquiry-result').scrollIntoView({behavior:motion.checked?'instant':'smooth',block:'nearest'})});document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.querySelector('#summary').textContent);document.querySelector('#copy-status').textContent='Enquiry copied. Share it with the business once contact details are available.'}catch{document.querySelector('#copy-status').textContent='Use Save enquiry to download your message.'}});
@@ -107,3 +107,30 @@ tickerToggle.addEventListener("click", () => {
   tickerToggle.textContent = paused ? "▶" : "Ⅱ";
   tickerToggle.setAttribute("aria-label", paused ? "Resume service ticker" : "Pause service ticker");
 });
+const servicePhotos = document.querySelectorAll(".service-img");
+for (const photo of servicePhotos) {
+  const toggle = photo.querySelector(".service-photo-toggle");
+  const alternate = photo.querySelector(".service-alt");
+  const flip = () => {
+    if (!alternate.complete || !alternate.naturalWidth) return;
+    const showingAlternate = photo.classList.toggle("show-alternate");
+    toggle.textContent = showingAlternate ? "2 / 2" : "1 / 2";
+    toggle.setAttribute("aria-pressed", String(showingAlternate));
+  };
+  let timer;
+  let manual = false;
+  toggle.addEventListener("click", () => {
+    manual = true;
+    clearInterval(timer);
+    flip();
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (!entry.isIntersecting || manual || reducedMotion.matches) return;
+      timer = setInterval(() => {
+        if (!document.hidden && !reducedMotion.matches && !photo.matches(":focus-within")) flip();
+      }, 4500 + Array.from(servicePhotos).indexOf(photo) * 420);
+    }, { threshold: 0.35 }).observe(photo);
+  }
+}
