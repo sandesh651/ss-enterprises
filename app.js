@@ -31,8 +31,8 @@ const adCaption = document.querySelector(".film-caption");
 film.addEventListener("timeupdate", () => {
   if (reducedMotion.matches) return;
   const line = film.currentTime < 2.6
-    ? "Digging, levelling and truck loading."
-    : "Planning a project? Ask for a site quote.";
+    ? "Dig. Level. Load."
+    : "Get a quote for your next job.";
   if (adCaption.textContent === line) return;
   adCaption.textContent = line;
   adCaption.animate([{opacity: 0, transform: "translateY(4px)"}, {opacity: 1, transform: "none"}], {duration: 280});
