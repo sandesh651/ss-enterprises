@@ -180,3 +180,16 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 @media (max-width: 360px) {
   .hero-content .text-link { display: table; margin: 13px 0 0; }
 }
+.film { align-items: start; padding-top: clamp(24px, 4vw, 58px); }
+.film-copy { padding-bottom: 0; }
+.film-copy .eyebrow { margin: 0 0 10px; color: var(--yellow); }
+.film-copy h2 { color: #fff; text-shadow: 0 2px 16px #1119; }
+.film-copy h2 em { color: var(--yellow); }
+.film-copy > .button { margin-top: 17px; }
+.film::before {
+  background: radial-gradient(ellipse at top left, #10180ed9, transparent 68%);
+  mask-image: none;
+}
+@media (max-width: 800px) {
+  .film-copy > .button { margin-top: 12px; }
+}
