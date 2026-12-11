@@ -131,3 +131,85 @@ if ("IntersectionObserver" in window) {
 }
 document.addEventListener("visibilitychange", syncExcavatorVideo);
 reducedMotion.addEventListener("change", syncExcavatorVideo);
+
+const soilCanvas = openingHero.querySelector(".hero-soil");
+const heroPhoto = openingHero.querySelector("img");
+const soilContext = soilCanvas.getContext("2d");
+
+if (soilContext && "IntersectionObserver" in window && "ResizeObserver" in window) {
+  const soilColors = ["#4b2b13", "#613a1e", "#7e502d", "#ac7749", "#c69461"];
+  const grains = Array.from({ length: 120 }, () => ({
+    age: Math.random(),
+    speed: 0.85 + Math.random() * 1.15,
+    offset: Math.random() * 2 - 1,
+    radius: 0.4 + Math.random() * 1.5,
+    color: soilColors[Math.floor(Math.random() * soilColors.length)]
+  }));
+
+  let frame = 0;
+  let lastTime = 0;
+  let inView = false;
+  let crop;
+
+  function resizeSoil() {
+    const { clientWidth: width, clientHeight: height, naturalWidth, naturalHeight } = heroPhoto;
+    if (!width || !height || !naturalWidth || !naturalHeight) return;
+    const scale = Math.max(width / naturalWidth, height / naturalHeight);
+    const position = getComputedStyle(heroPhoto).objectPosition.split(" ");
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    soilCanvas.width = Math.round(width * ratio);
+    soilCanvas.height = Math.round(height * ratio);
+    crop = {
+      ratio,
+      scale: naturalWidth * scale / 750,
+      x: (width - naturalWidth * scale) * parseFloat(position[0]) / 100,
+      y: (height - naturalHeight * scale) * parseFloat(position[1]) / 100
+    };
+    syncSoil();
+  }
+
+  function drawSoil(time) {
+    frame = 0;
+    const elapsed = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
+    lastTime = time;
+    const { ratio, scale, x, y } = crop;
+    soilContext.resetTransform();
+    soilContext.clearRect(0, 0, soilCanvas.width, soilCanvas.height);
+    soilContext.setTransform(scale * ratio, 0, 0, scale * ratio, x * ratio, y * ratio);
+
+    // Coordinates follow the stream in the 750 × 375 reference image.
+    for (const grain of grains) {
+      grain.age = (grain.age + elapsed * grain.speed) % 1;
+      const t = grain.age;
+      const px = 631 - 53 * t + grain.offset * (4 + 13 * t);
+      const py = 151 + 14 * t + 42 * t * t;
+      soilContext.globalAlpha = Math.min(t * 12, (1 - t) * 8, 0.93);
+      soilContext.fillStyle = grain.color;
+      soilContext.beginPath();
+      soilContext.ellipse(px, py, grain.radius, grain.radius * (1 + t), 0.55, 0, Math.PI * 2);
+      soilContext.fill();
+    }
+    frame = requestAnimationFrame(drawSoil);
+  }
+
+  function syncSoil() {
+    if (inView && crop && !document.hidden && !reducedMotion.matches) {
+      if (!frame) frame = requestAnimationFrame(drawSoil);
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
+    soilContext.resetTransform();
+    soilContext.clearRect(0, 0, soilCanvas.width, soilCanvas.height);
+  }
+
+  new ResizeObserver(resizeSoil).observe(openingHero);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncSoil();
+  }).observe(openingHero);
+  heroPhoto.addEventListener("load", resizeSoil);
+  document.addEventListener("visibilitychange", syncSoil);
+  reducedMotion.addEventListener("change", syncSoil);
+}

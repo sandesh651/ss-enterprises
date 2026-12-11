@@ -258,3 +258,10 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .service-card p { font-size: 14px; }
   .service-card a { align-self: flex-start; margin-top: auto; }
 }
+.hero-soil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 600px) {
+  .hero > img { object-position: 88% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-soil { display: none; }
+}
