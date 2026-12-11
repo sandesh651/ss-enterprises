@@ -109,3 +109,25 @@ if ("IntersectionObserver" in window) {
     }
   });
 }
+
+const excavatorVideo = document.querySelector(".film video");
+let videoOnScreen = false;
+function syncExcavatorVideo() {
+  if (!videoOnScreen || document.hidden || reducedMotion.matches) {
+    excavatorVideo.pause();
+    return;
+  }
+  excavatorVideo.play().catch(() => {});
+}
+
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    videoOnScreen = entry.isIntersecting;
+    syncExcavatorVideo();
+  }, { threshold: 0.25 }).observe(excavatorVideo);
+} else {
+  videoOnScreen = true;
+  syncExcavatorVideo();
+}
+document.addEventListener("visibilitychange", syncExcavatorVideo);
+reducedMotion.addEventListener("change", syncExcavatorVideo);
