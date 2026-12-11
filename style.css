@@ -219,7 +219,8 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 .service-img { position: relative; }
 .service-card .service-img img { transition: opacity 700ms ease, transform 700ms ease; }
 .service-img .service-alt { position: absolute; inset: 0; opacity: 0; }
-.service-img.show-alternate .service-alt { opacity: 1; }
+.service-img .service-photo { opacity: 0; }
+.service-img .service-photo.is-current { opacity: 1; }
 .film {
   min-height: clamp(480px, 49vw, 780px);
   padding-top: clamp(34px, 5vw, 82px);
