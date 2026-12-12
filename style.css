@@ -78,8 +78,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .page-enter { animation: page-enter 560ms ease-out backwards; animation-delay: var(--enter-delay, 0ms); }
   .page-enter:focus-within { animation: none; }
-  .hero-content > p, .hero-content > a { animation: page-enter 560ms ease-out 150ms backwards; }
-  .hero-content > a:focus { animation: none; }
+  .hero-content > p, .hero-actions > a { animation: page-enter 560ms ease-out 150ms backwards; }
+  .hero-actions > a:focus { animation: none; }
   #enquiry-form :is(input, select, textarea) { transition: border-color 180ms, box-shadow 180ms; }
   #enquiry-result:not([hidden]), .faq details[open] > p { animation: page-enter 300ms ease-out; }
   @keyframes page-enter {
@@ -112,8 +112,8 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .hero-content > .eyebrow { animation: page-enter 650ms ease-out both; }
   .hero-content > h1 { animation: hero-depth-in 950ms ease-out 140ms backwards; }
   .hero-content > p:not(.eyebrow) { animation: page-enter 680ms ease-out 380ms backwards; }
-  .hero-content > a { animation: page-enter 650ms ease-out 560ms backwards; }
-  .hero-content > a:focus { animation: none; }
+  .hero-actions > a { animation: page-enter 650ms ease-out 560ms backwards; }
+  .hero-actions > a:focus { animation: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-content h1 em {
