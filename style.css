@@ -464,3 +464,17 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
     font-size: 11px;
   }
 }
+
+@media (max-width: 600px) {
+  #services .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-inline: -6vw;
+  }
+  #services .service-card {
+    border-inline: 0;
+  }
+  #services .service-card h3 { margin: 16px 6vw 0; font-size: clamp(26px, 7vw, 38px); }
+  #services .service-card p { margin: 8px 6vw 14px; font-size: 15px; }
+  #services .service-card a { margin: auto 6vw 8px; font-size: 14px; }
+}
