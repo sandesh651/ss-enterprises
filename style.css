@@ -437,3 +437,5 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   #services .service-card p { font-size: 12px; line-height: 1.4; }
   #services .service-card a { font-size: 11px; }
 }
+
+#services .section-intro h2 em { color: #e9bb50; }
