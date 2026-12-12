@@ -432,11 +432,35 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   color: #f8ca60;
 }
 #services .service-card a::after { content: "→" / ""; font-size: 1.35em; }
-@media (max-width: 700px) {
-  #services .service-card { min-height: 320px; padding: 11px; }
-  #services .service-grid { gap: 10px; }
-  #services .service-card p { font-size: 12px; line-height: 1.4; }
-  #services .service-card a { font-size: 11px; }
+@media (max-width: 800px) {
+  #services .service-grid { gap: 12px; }
+  #services .service-card {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0;
+  }
+  #services .service-img {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex: none;
+    z-index: auto;
+    background: #202620;
+  }
+  #services .service-img img {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+    transform: none;
+  }
+  #services .service-img::after { content: none; }
+  #services .service-card h3 { margin: 12px 11px 0; }
+  #services .service-card p { margin: 8px 11px 12px; font-size: 12px; line-height: 1.4; }
+  #services .service-card a {
+    align-self: stretch;
+    width: auto;
+    margin: auto 11px 4px;
+    font-size: 11px;
+  }
 }
-
-
