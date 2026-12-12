@@ -149,7 +149,7 @@ reducedMotion.addEventListener("change", syncExcavatorVideo);
 
 const soilCanvas = openingHero.querySelector(".hero-soil");
 const heroPhoto = openingHero.querySelector("img");
-const soilContext = soilCanvas.getContext("2d");
+const soilContext = soilCanvas?.getContext("2d");
 
 if (soilContext && "IntersectionObserver" in window && "ResizeObserver" in window) {
   const soilColors = ["#4b2b13", "#613a1e", "#7e502d", "#ac7749", "#c69461"];
@@ -266,4 +266,22 @@ if (estimateForm) {
     enquiry.elements.name.focus({preventScroll: true});
   });
   updateEstimate();
+}
+
+const heroDrone = document.querySelector(".hero-drone");
+if (heroDrone) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function updateHeroPlayback() {
+    if (reducedMotion.matches) {
+      heroDrone.pause();
+      heroDrone.classList.remove("is-playing");
+      return;
+    }
+    if (!heroDrone.hasAttribute("src")) heroDrone.src = heroDrone.dataset.src;
+    heroDrone.play().then(() => {
+      if (!reducedMotion.matches) heroDrone.classList.add("is-playing");
+    }).catch(() => {});
+  }
+  reducedMotion.addEventListener("change", updateHeroPlayback);
+  updateHeroPlayback();
 }
