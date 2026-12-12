@@ -275,7 +275,25 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 }
 .site-brand .ss-wordmark {display:grid; gap:4px; line-height:1}
 .site-brand small {position:static; font-size:clamp(7px,1vw,10px); text-transform:uppercase; letter-spacing:.09em}
-.estimate {background:#eeede3}
+#estimator {
+  background-color: #eeede3;
+  background-image:
+    linear-gradient(90deg, #eeede3 0%, #eeede3 42%, transparent 88%),
+    linear-gradient(180deg, #eeede399 0%, #eeede355 28%, #eeede3 85%),
+    url("assets/excavator-excavation.webp");
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 470px, 100% 470px, auto 470px;
+}
+@media (max-width: 720px) {
+  #estimator {
+    background-image:
+      linear-gradient(90deg, #eeede3f5 0%, #eeede3a6 100%),
+      linear-gradient(180deg, transparent 50%, #eeede3 100%),
+      url("assets/excavator-excavation.webp");
+    background-size: 100% 315px, 100% 315px, auto 315px;
+  }
+}
 .estimate h2 {margin-bottom:.4em}
 #estimate-form {display:grid; grid-template-columns:1.3fr 1fr; gap:0; padding:0; margin-top:2rem; background:transparent}
 .estimate-inputs,.estimate-results {padding:clamp(18px,4vw,52px)}
