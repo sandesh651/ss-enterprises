@@ -285,3 +285,31 @@ if (heroDrone) {
   reducedMotion.addEventListener("change", updateHeroPlayback);
   updateHeroPlayback();
 }
+
+const serviceSlider = document.querySelector("#service-grid");
+const servicePosition = document.querySelector("#service-position");
+const serviceArrows = Array.from(document.querySelectorAll("[data-service-step]"));
+if (serviceSlider && servicePosition) {
+  const slides = Array.from(serviceSlider.children);
+  function currentService() {
+    return Math.min(slides.length - 1, Math.round(serviceSlider.scrollLeft / serviceSlider.clientWidth));
+  }
+  function updateServicePosition() {
+    const index = currentService();
+    const position = `${index + 1} / ${slides.length}`;
+    if (servicePosition.textContent !== position) servicePosition.textContent = position;
+    serviceArrows[0].disabled = index === 0;
+    serviceArrows[1].disabled = index === slides.length - 1;
+  }
+  for (const arrow of serviceArrows) {
+    arrow.addEventListener("click", () => {
+      const next = currentService() + Number(arrow.dataset.serviceStep);
+      serviceSlider.scrollTo({
+        left: next * serviceSlider.clientWidth,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+  }
+  serviceSlider.addEventListener("scroll", updateServicePosition, {passive: true});
+  updateServicePosition();
+}

@@ -465,16 +465,36 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   }
 }
 
+
+.service-controls { display: none; }
 @media (max-width: 600px) {
   #services .service-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    display: flex;
+    gap: 0;
     margin-inline: -6vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
   #services .service-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 4 / 3;
+    justify-content: flex-end;
     border-inline: 0;
+    padding: 16px 6vw 8px;
   }
-  #services .service-card h3 { margin: 16px 6vw 0; font-size: clamp(26px, 7vw, 38px); }
-  #services .service-card p { margin: 8px 6vw 14px; font-size: 15px; }
-  #services .service-card a { margin: auto 6vw 8px; font-size: 14px; }
+  #services .service-img { position: absolute; inset: 0; height: 100%; z-index: -2; }
+  #services .service-img img { object-fit: cover; }
+  #services .service-img::after {
+    content: "";
+    background: linear-gradient(transparent 12%, #101511a8 56%, #101511f5);
+  }
+  #services .service-card h3 { margin: 0; font-size: clamp(25px, 7vw, 36px); }
+  #services .service-card p { margin: 8px 0 10px; font-size: 14px; }
+  #services .service-card a { margin: 0; font-size: 14px; }
+  .service-controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 12px; }
+  .service-controls button { width: 44px; height: 44px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  .service-controls button:disabled { opacity: .4; }
 }
