@@ -267,14 +267,40 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .hero-soil { display: none; }
 }
 
+.site-brand { gap: .55em; }
 .site-brand .ss-symbol {
-  display:grid; place-items:center; flex:none; width:2.15em; aspect-ratio:1;
-  border-radius:6px 6px 15px 6px; background:#20281f; color:#ffc622;
-  font-weight:900; font-style:italic; letter-spacing:-.12em; padding-right:.12em;
-  box-shadow:inset 0 -4px #ffc622;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.35em;
+  aspect-ratio: 1;
+  padding: 0 .12em .23em 0;
+  clip-path: polygon(0 0, 100% 0, 100% 77%, 77% 100%, 0 100%);
+  background: linear-gradient(145deg, #344035, #141a15 70%);
+  color: #ffca35;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -.15em;
 }
-.site-brand .ss-wordmark {display:grid; gap:4px; line-height:1}
-.site-brand small {position:static; font-size:clamp(7px,1vw,10px); text-transform:uppercase; letter-spacing:.09em}
+.site-brand .ss-symbol::after {
+  content: "";
+  position: absolute;
+  inset: auto 22% 17%;
+  height: .16em;
+  border-radius: 50px;
+  background: repeating-linear-gradient(110deg, #ffca35 0 4px, #a97b18 4px 5px);
+  transform: skewX(-16deg);
+}
+.site-brand .ss-wordmark { display: grid; gap: .27em; line-height: 1; }
+.site-brand small {
+  position: static;
+  font-size: clamp(7px, 1vw, 10px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+}
 #estimator {
   background-color: #eeede3;
   background-image:
