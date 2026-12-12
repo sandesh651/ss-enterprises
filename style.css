@@ -384,11 +384,11 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 }
 
 /* Full-bleed service photography with a shaded area for each card's copy. */
-#services { background: #171d19; color: #f7f2e7; }
-#services .eyebrow { color: #e9bb50; }
-#services .section-intro { border-bottom: 1px solid #53594e; padding-bottom: 26px; }
+#services { background: var(--paper); color: var(--ink); }
+#services .eyebrow { color: var(--ink); }
+#services .section-intro { border-bottom: 1px solid #d2d5c8; padding-bottom: 26px; }
 #services .section-intro > p:last-child,
-#services > .note { color: #cbd0c6; }
+#services > .note { color: var(--muted); }
 #services .service-card {
   display: flex;
   flex-direction: column;
@@ -401,6 +401,7 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   justify-content: flex-end;
   border: 1px solid #707264;
   background: #202620;
+  color: #f7f2e7;
 }
 #services .service-img {
   position: absolute;
@@ -438,4 +439,4 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   #services .service-card a { font-size: 11px; }
 }
 
-#services .section-intro h2 em { color: #e9bb50; }
+
