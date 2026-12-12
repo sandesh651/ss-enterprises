@@ -228,3 +228,42 @@ if (soilContext && "IntersectionObserver" in window && "ResizeObserver" in windo
   document.addEventListener("visibilitychange", syncSoil);
   reducedMotion.addEventListener("change", syncSoil);
 }
+
+const estimateForm = document.querySelector("#estimate-form");
+if (estimateForm) {
+  const number = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 2});
+  function updateEstimate() {
+    const {length, width, depth, swell, capacity} = estimateForm.elements;
+    const bank = length.valueAsNumber * width.valueAsNumber * depth.valueAsNumber;
+    const loose = bank * (1 + Number(swell.value) / 100);
+    const values = {
+      bank,
+      loose,
+      brass: loose / (100 * 0.3048 ** 3),
+      trips: Math.ceil(Number((loose / capacity.valueAsNumber).toPrecision(14)))
+    };
+    const valid = estimateForm.checkValidity() && Object.values(values).every(Number.isFinite);
+    for (const [key, value] of Object.entries(values)) {
+      document.querySelector("#estimate-" + key).value = valid ? number.format(value) : "—";
+    }
+    estimateForm.querySelector("button").disabled = !valid;
+    return valid ? values : null;
+  }
+
+  estimateForm.addEventListener("input", updateEstimate);
+  estimateForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const values = updateEstimate();
+    if (!values) return;
+    const enquiry = document.querySelector("#enquiry-form");
+    enquiry.elements.service.value = "Excavation & foundations";
+    const message = enquiry.elements.message;
+    const {length, width, depth, swell, capacity} = estimateForm.elements;
+    const summary = `Excavation estimate: ${length.value} × ${width.value} × ${depth.value} m, ${swell.value}% expansion, ${capacity.value} m³ per trip. In-ground volume ${number.format(values.bank)} m³. Loose volume ${number.format(values.loose)} m³ (${number.format(values.brass)} brass). Estimated tipper trips: ${number.format(values.trips)}.`;
+    const existing = message.value.split("\n").filter(line => !line.startsWith("Excavation estimate:")).join("\n").trimEnd();
+    message.value = [existing, summary].filter(Boolean).join("\n");
+    location.hash = "enquiry";
+    enquiry.elements.name.focus({preventScroll: true});
+  });
+  updateEstimate();
+}

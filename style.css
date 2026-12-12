@@ -266,3 +266,26 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 @media (prefers-reduced-motion: reduce) {
   .hero-soil { display: none; }
 }
+
+.site-brand .ss-symbol {
+  display:grid; place-items:center; flex:none; width:2.15em; aspect-ratio:1;
+  border-radius:6px 6px 15px 6px; background:#20281f; color:#ffc622;
+  font-weight:900; font-style:italic; letter-spacing:-.12em; padding-right:.12em;
+  box-shadow:inset 0 -4px #ffc622;
+}
+.site-brand .ss-wordmark {display:grid; gap:4px; line-height:1}
+.site-brand small {position:static; font-size:clamp(7px,1vw,10px); text-transform:uppercase; letter-spacing:.09em}
+.estimate {background:#eeede3}
+.estimate h2 {margin-bottom:.4em}
+#estimate-form {display:grid; grid-template-columns:1.3fr 1fr; gap:0; padding:0; margin-top:2rem; background:transparent}
+.estimate-inputs,.estimate-results {padding:clamp(18px,4vw,52px)}
+.estimate-inputs {background:#faf9f3; display:grid; gap:16px; align-content:start}
+.estimate-dimensions {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+.estimate input,.estimate select {width:100%; min-width:0}
+.estimate-results {background:#20281f; color:#fff}
+.estimate-results dl {margin:0 0 24px}
+.estimate-results dl div {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 12px; border-bottom:1px solid #ffffff40; padding:10px 0}
+.estimate-results dd {margin:0; white-space:nowrap}
+.estimate-results output {font-size:clamp(1.4rem,3vw,2.35rem); font-weight:800; color:#ffc622; font-variant-numeric:tabular-nums}
+.estimate-results span {font-size:.85em}
+@media(max-width:720px) {#estimate-form {grid-template-columns:minmax(0,1fr)}}
