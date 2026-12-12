@@ -324,3 +324,43 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 .estimate-results output {font-size:clamp(1.4rem,3vw,2.35rem); font-weight:800; color:#ffc622; font-variant-numeric:tabular-nums}
 .estimate-results span {font-size:.85em}
 @media(max-width:720px) {#estimate-form {grid-template-columns:minmax(0,1fr)}}
+
+/* Keep the navigation, main copy and lower caption in the video frame. */
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+}
+.hero > img { position: absolute; inset: 0; }
+.hero-header {
+  position: relative;
+  height: auto;
+  padding: clamp(14px, 2vw, 28px) 6.5%;
+  background: linear-gradient(180deg, #101914de, #10191400);
+  color: #fff;
+}
+.hero-header nav { display: flex; gap: clamp(14px, 3vw, 36px); }
+.hero-header .small { flex-shrink: 0; }
+.hero > .hero-content {
+  position: relative;
+  inset: auto;
+  align-self: center;
+  margin-inline: 6.5%;
+  padding-block: clamp(26px, 5vh, 65px);
+  max-width: 760px;
+}
+.hero > .hero-bottom {
+  position: relative;
+  inset: auto;
+  margin: 0 6.5%;
+  padding-block: 16px 25px;
+}
+@media (max-width: 700px) {
+  .hero-header { flex-wrap: wrap; padding-inline: 6%; }
+  .hero-header nav { order: 3; width: 100%; font-size: 13px; }
+  .hero-header .small { padding: 11px 12px; font-size: 12px; }
+  .hero-header .site-brand { font-size: clamp(14px, 4vw, 20px); }
+  .hero > .hero-content { margin-inline: 6%; }
+}
