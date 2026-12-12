@@ -382,3 +382,50 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .film { max-width: 100%; overflow: hidden; }
   .film .film-still { object-position: right center; }
 }
+
+/* Full-bleed service photography with a shaded area for each card's copy. */
+#services { background: #171d19; color: #f7f2e7; }
+#services .eyebrow { color: #e9bb50; }
+#services .section-intro { border-bottom: 1px solid #53594e; padding-bottom: 26px; }
+#services .section-intro > p:last-child,
+#services > .note { color: #cbd0c6; }
+#services .service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(350px, 30vw, 460px);
+  padding: 20px;
+  justify-content: flex-end;
+  border: 1px solid #707264;
+  background: #202620;
+}
+#services .service-img {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  z-index: -2;
+}
+#services .service-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 25%, #10151199 56%, #101511 98%);
+}
+#services .service-card h3 { margin: 0; color: inherit; }
+#services .service-card p { color: #e6e8df; }
+#services .service-card a {
+  width: 100%;
+  margin: 0;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  border-top: 1px solid #a49b77;
+  color: #f8ca60;
+}
+#services .service-card a::after { content: "→" / ""; font-size: 1.35em; }
+@media (max-width: 700px) {
+  #services .service-card { min-height: 320px; padding: 11px; }
+  #services .service-grid { gap: 10px; }
+  #services .service-card p { font-size: 12px; line-height: 1.4; }
+  #services .service-card a { font-size: 11px; }
+}
