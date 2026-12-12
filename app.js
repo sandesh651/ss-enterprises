@@ -83,6 +83,9 @@ const repeatGroup = tickerGroup.cloneNode(true);
 repeatGroup.setAttribute("aria-hidden", "true");
 serviceTrack.append(tickerGroup, repeatGroup);
 
+const mobileServices = matchMedia("(max-width: 600px)");
+const servicePhotoControls = [];
+let mobilePhotoSet = 0;
 const serviceCards = document.querySelectorAll(".service-img");
 for (const card of serviceCards) {
   const photos = [...card.querySelectorAll(".service-photo")];
@@ -95,7 +98,15 @@ for (const card of serviceCards) {
     photos[current].classList.add("is-current");
   }
 
+  servicePhotoControls.push(index => {
+    if (photos[index].naturalWidth) showPhoto(index);
+  });
+
   function recoverPhoto() {
+    if (mobileServices.matches && photos[mobilePhotoSet].naturalWidth) {
+      showPhoto(mobilePhotoSet);
+      return;
+    }
     if (photos[current].naturalWidth) return;
     const available = photos.findIndex(photo => photo.naturalWidth > 0);
     if (available >= 0) showPhoto(available);
@@ -112,7 +123,7 @@ for (const card of serviceCards) {
       clearInterval(timer);
       if (!entry.isIntersecting) return;
       timer = setInterval(() => {
-        if (document.hidden || reducedMotion.matches) return;
+        if (mobileServices.matches || document.hidden || reducedMotion.matches) return;
         for (let step = 1; step < photos.length; step++) {
           const next = (current + step) % photos.length;
           if (photos[next].naturalWidth) {
@@ -310,6 +321,25 @@ if (serviceSlider && servicePosition) {
       });
     });
   }
+  let resumeAt = 0;
+  function deferAutoplay() {
+    resumeAt = Date.now() + 6500;
+  }
+  serviceSlider.addEventListener("pointerdown", deferAutoplay, {passive: true});
+  for (const arrow of serviceArrows) arrow.addEventListener("click", deferAutoplay);
+  setInterval(() => {
+    if (!mobileServices.matches || reducedMotion.matches || document.hidden ||
+        Date.now() < resumeAt || document.activeElement?.closest("#services")) return;
+    const bounds = serviceSlider.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+    const next = (currentService() + 1) % slides.length;
+    if (next === 0) mobilePhotoSet = (mobilePhotoSet + 1) % 3;
+    servicePhotoControls.forEach(showPhoto => showPhoto(mobilePhotoSet));
+    serviceSlider.scrollTo({
+      left: next * serviceSlider.clientWidth,
+      behavior: next === 0 ? "instant" : "smooth"
+    });
+  }, 5500);
   serviceSlider.addEventListener("scroll", updateServicePosition, {passive: true});
   updateServicePosition();
 }
