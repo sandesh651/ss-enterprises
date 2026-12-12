@@ -366,6 +366,12 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 }
 
 @media (max-width: 700px) {
-  .hero > .hero-content { padding-top: clamp(16px, 3vh, 28px); }
-  .hero-content .hero-actions { padding-top: clamp(42px, 9svh, 82px); }
+  .hero > .hero-content {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(10px, 2svh, 20px);
+    padding-bottom: 12px;
+  }
+  .hero-content .hero-actions { margin-top: auto; padding-top: clamp(42px, 9svh, 82px); }
 }
