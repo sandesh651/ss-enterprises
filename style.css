@@ -375,3 +375,10 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   }
   .hero-content .hero-actions { margin-top: auto; padding-top: clamp(42px, 9svh, 82px); }
 }
+
+.hero > img { object-position: 60% center; }
+@media (max-width: 800px) {
+  html, body { overflow-x: clip; }
+  .film { max-width: 100%; overflow: hidden; }
+  .film .film-still { object-position: right center; }
+}
