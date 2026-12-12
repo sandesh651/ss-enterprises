@@ -364,3 +364,8 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   .hero-header .site-brand { font-size: clamp(14px, 4vw, 20px); }
   .hero > .hero-content { margin-inline: 6%; }
 }
+
+@media (max-width: 700px) {
+  .hero > .hero-content { padding-top: clamp(16px, 3vh, 28px); }
+  .hero-content .hero-actions { padding-top: clamp(42px, 9svh, 82px); }
+}
