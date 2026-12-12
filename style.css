@@ -390,10 +390,13 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 #services .section-intro > p:last-child,
 #services > .note { color: #cbd0c6; }
 #services .service-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: clamp(350px, 30vw, 460px);
+  min-height: clamp(340px, 25vw, 445px);
   padding: 20px;
   justify-content: flex-end;
   border: 1px solid #707264;
@@ -402,6 +405,8 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
 #services .service-img {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   aspect-ratio: auto;
   z-index: -2;
 }
@@ -409,11 +414,14 @@ header .brandmark{font-size:20px;letter-spacing:-.06em;flex:none}@media(max-widt
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 25%, #10151199 56%, #101511 98%);
+  background: linear-gradient(to bottom, transparent 24%, #101511a8 60%, #101511f5 100%);
 }
 #services .service-card h3 { margin: 0; color: inherit; }
 #services .service-card p { color: #e6e8df; }
 #services .service-card a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   width: 100%;
   margin: 0;
   justify-content: space-between;
