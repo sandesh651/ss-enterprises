@@ -99,7 +99,20 @@
 #video-portfolio h2{font-size:clamp(50px,6vw,82px);line-height:.97;color:white;margin:0}
 #video-portfolio h2 em{color:#efb77b}
 #video-portfolio .vp-intro>p{color:#e0e6ee;line-height:1.65;font-size:clamp(15px,1.5vw,18px);max-width:31ch;margin:22px 0 0}
-#video-portfolio .vp-reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+#video-portfolio .vp-browser{min-width:0;width:100%;max-width:650px;margin-inline:auto}
+#video-portfolio .vp-reels{--vp-gap:clamp(12px,2vw,24px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--vp-gap))/2);grid-template-rows:minmax(0,1fr);gap:var(--vp-gap);align-items:start;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-block:3px 9px}
+#video-portfolio .vp-reels::-webkit-scrollbar{display:none}
+#video-portfolio .vp-reels:focus-visible{outline:2px solid #efb77b;outline-offset:3px;border-radius:10px}
+#video-portfolio .vp-reel{scroll-snap-align:start}
+#video-portfolio .vp-pagination{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin:8px 0 0}
+#video-portfolio .vp-pagination[hidden]{display:none}
+#video-portfolio .vp-pagination button{position:relative;display:grid;place-items:center;min-width:38px;min-height:36px;border:0;background:transparent;padding:0;cursor:pointer}
+#video-portfolio .vp-pagination button::before{content:"";height:7px;width:7px;border-radius:9px;background:#8899ae;transition:width .25s,background .25s}
+#video-portfolio .vp-pagination button[aria-current="true"]::before{width:25px;background:#efb77b}
+#video-portfolio .vp-pagination button:focus-visible{outline:2px solid #efb77b;outline-offset:2px;border-radius:7px}
+#video-portfolio .vp-pagination button:hover::before{background:#f1c18a}
+#video-portfolio .vp-slider-hint{margin:0;text-align:center;color:#d1dbe8;font-size:12px}
+#video-portfolio .vp-slider-hint[hidden]{display:none}
 #video-portfolio .vp-reel{min-width:0;margin:0;background:linear-gradient(145deg,#33445b,#182335 55%);padding:7px;border:1px solid #b58d67;border-radius:15px;box-shadow:0 15px 30px #070c1455;transition:box-shadow .3s,transform .3s}
 #video-portfolio .vp-reel video{display:block;width:100%;height:auto;aspect-ratio:478/850;object-fit:contain;background:#0b1018;border-radius:9px;max-height:560px}
 #video-portfolio .vp-reel figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 7px 8px;color:#fff}
@@ -107,7 +120,7 @@
 #video-portfolio .vp-reel span{font-size:12px;font-variant-numeric:tabular-nums;color:#f0c899;white-space:nowrap}
 @media(hover:hover){#video-portfolio .vp-reel:hover{transform:translateY(-4px);box-shadow:0 18px 38px #070c1490}}
 @media(max-width:850px){#video-portfolio .vp-layout{grid-template-columns:1fr;gap:25px}#video-portfolio .vp-intro>p{max-width:48ch;margin-top:14px}#video-portfolio .vp-brandline{margin-bottom:14px}#video-portfolio .vp-brandline img{width:48px}#video-portfolio .vp-reels{max-width:650px;width:100%;margin:auto}}
-@media(max-width:520px){#video-portfolio .vp-reels{grid-template-columns:1fr;max-width:340px;gap:20px}#video-portfolio .vp-reel h3{font-size:23px}#video-portfolio .vp-reel video{max-height:none}#video-portfolio h2{font-size:clamp(49px,13vw,66px)}}
+@media(max-width:520px){#video-portfolio .vp-reels{--vp-gap:13px;grid-auto-columns:min(83%,340px);max-width:none;gap:var(--vp-gap);padding-bottom:12px}#video-portfolio .vp-reel h3{font-size:clamp(18px,5.7vw,23px)}#video-portfolio .vp-reel video{max-height:none}#video-portfolio h2{font-size:clamp(49px,13vw,66px)}}
 @media(prefers-reduced-motion:reduce){#video-portfolio .vp-reel{transition:none}}
 </style></head><body>
 
@@ -122,7 +135,8 @@
       <h2 id="vp-title">Real work.<br><em>In action.</em></h2>
       <p>Watch S.S. Enterprises on the ground. Original footage from our worksites.</p>
     </div>
-    <div class="vp-reels">
+    <div class="vp-browser">
+    <div class="vp-reels" tabindex="0" role="region" aria-label="Work video slider. Swipe horizontally or use the arrow keys to browse.">
       <figure class="vp-reel">
         <video muted playsinline loop controls preload="none" poster="assets/site-video-excavation.webp" width="478" height="850" aria-label="Excavation in progress" src="VID-20261218-WA0019.mp4"><a href="VID-20261218-WA0019.mp4">Watch excavation in progress</a></video>
         <figcaption><h3>Excavation in progress</h3><span>0:35</span></figcaption>
@@ -131,6 +145,9 @@
         <video muted playsinline loop controls preload="none" poster="assets/site-video-groundwork.webp" width="478" height="850" aria-label="Groundwork on site" src="VID-20261219-WA0000.mp4"><a href="VID-20261219-WA0000.mp4">Watch groundwork on site</a></video>
         <figcaption><h3>Groundwork on site</h3><span>0:17</span></figcaption>
       </figure>
+    </div>
+    <div class="vp-pagination" role="group" aria-label="Choose a video slide" hidden></div>
+    <p class="vp-slider-hint" hidden>Swipe to explore more work videos</p>
     </div>
   </div>
 </section>
@@ -165,10 +182,42 @@
 <section class="quote section" id="enquiry"><div class="quote-intro"><p class="eyebrow">LET’S TALK GROUNDWORK</p><h2>What are<br><em>we building?</em></h2><p>Tell us about the site and the work. Your enquiry summary makes the next conversation easier.</p><div class="contact-details"><p><strong>Pricing</strong>Quoted for your job and hire duration</p><p><strong>Office</strong>Vikhroli East, Mumbai 400083</p><p><strong>Phone</strong><a href="tel:+919819992737">+91 98199 92737</a></p><p><strong>Email</strong><a href="mailto:saneeth777@gmail.com">saneeth777@gmail.com</a></p></div></div><form id="enquiry-form"><label>Your name<input required name="name" autocomplete="name" placeholder="Full name"></label><div class="form-row"><label>Phone number<input required name="phone" type="tel" autocomplete="tel" placeholder="Your contact number"></label><label>Site location<input required name="location" placeholder="Town / area"></label></div><div class="form-row"><label>Service needed<select name="service"><option>Poclain excavator hire</option><option>Excavation & foundations</option><option>Trenching & drainage</option><option>Backfilling & levelling</option><option>Soil loading & shifting</option><option>Site clearing</option><option>Demolition</option><option>On-site supervision</option><option>Multiple services</option></select></label><label>Expected start date<input type="date" name="date"></label></div><label>Tell us about the work<textarea name="message" rows="4" placeholder="Site size, work required, hire duration and access details"></textarea></label><button class="button dark" type="submit">Prepare my enquiry</button><p class="note">Concept form: prepares a message on your device. It is not sent to the business yet.</p><div id="enquiry-result" hidden><h3>Your enquiry is ready</h3><pre id="summary"></pre><button class="button dark" type="button" id="copy">Copy enquiry</button><a class="button outline" id="download" download="project-enquiry.txt">Save enquiry</a><p id="copy-status" role="status"></p></div></form></section>
 <section class="faq section" id="faq"><h2>A few useful details.</h2><details><summary>How is the cost calculated?</summary><p>A quote can account for the work type, equipment, duration, travel, site access and any agreed supervision. Published rates will be added when confirmed by the owner.</p></details><details><summary>What should I share for demolition?</summary><p>Tell us what needs to be removed, its approximate size, and how machinery can access the site. Photos help us assess the work and confirm the right equipment.</p></details><details><summary>What should I share before booking?</summary><p>Share your site location, photos if available, work scope, expected dates, access conditions and any known underground utilities. The final equipment and scope are agreed after reviewing the job.</p></details></section></main>
 <footer class="company-footer footer-compact" id="contact"><div class="footer-company"><a class="footer-brand" href="#"><img src="assets/ss-gold-emblem.webp" alt="S.S. Enterprises logo" width="76" height="76"><div><strong>S.S. ENTERPRISES</strong><p>Engineers &amp; Contractors</p></div></a><p>Specialists in earthworks · Established in 2022</p></div><div class="footer-contact"><h3>Meet our founder</h3><div class="footer-founder"><img src="assets/founder-portrait.webp" alt="Founder and proprietor" width="240" height="240"><div class="founder-copy"><p><strong>Saneeth Sadanand Pattathari</strong><br>Founder &amp; Proprietor</p><a href="tel:+919819992737">+91 98199 92737</a><a href="mailto:saneeth777@gmail.com">saneeth777@gmail.com</a></div></div></div><div class="footer-address"><h3>Office address</h3><address>Building No. 409, Shantivan Co-op Housing Society,<br>B-Wing, 5th Floor, Room No. 4763,<br>Tagore Nagar, Vikhroli East,<br>Mumbai – 400083, Maharashtra, India.</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Shantivan+Co-op+Housing+Society+Tagore+Nagar+Vikhroli+East+Mumbai+400083" target="_blank" rel="noopener">Find us on Maps ↗</a></div><div class="footer-registration"><span>GSTIN</span><strong>27BZFPP1221F1ZO</strong><span>Proprietorship · Maharashtra</span></div><div class="footer-bottom"><span>© 2026 S.S. Enterprises</span><span>Work gallery: original client-supplied photographs and videos. Service illustrations are AI-generated.</span></div></footer><a class="mobile-cta button yellow" href="#enquiry">Enquire about your project</a><script src="app.js?v=black-cards7"></script><script>(()=>{const grid=document.querySelector('#service-grid'),cards=[...grid.children],controls=document.querySelector('.service-controls');if(!cards.length)return;const old=controls.querySelectorAll('button');old.forEach(b=>{const c=b.cloneNode(true);b.replaceWith(c)});const arrows=[...controls.querySelectorAll('button')],pos=document.querySelector('#service-position');const toggle=document.createElement('button');toggle.className='ring-toggle';toggle.type='button';let active=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,hold=0,start=0;function draw(){const radius=Math.min(grid.clientWidth*.38,320);cards.forEach((c,i)=>{const angle=(i-active)*2*Math.PI/cards.length,depth=Math.cos(angle),front=i===active;c.style.setProperty('--ring-x',Math.sin(angle)*radius+'px');c.style.setProperty('--ring-z',((depth-1)*240)+'px');c.style.setProperty('--ring-y',(-Math.sin(angle)*48)+'deg');c.style.setProperty('--ring-opacity',depth<-.6?'.12':front?'1':'.65');c.style.setProperty('--ring-order',Math.round((depth+1)*100));c.classList.toggle('ring-front',front);c.inert=!front});arrows.forEach(b=>b.disabled=false);}function step(n){active=(active+n+cards.length)%cards.length;draw()}arrows.forEach((b,i)=>b.addEventListener('click',()=>{hold=Date.now()+6500;step(i?1:-1)}));toggle.addEventListener('click',()=>{paused=!paused;draw()});grid.addEventListener('touchstart',e=>{start=e.changedTouches[0].clientX;hold=Date.now()+6500},{passive:true});grid.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>35)step(d<0?1:-1)},{passive:true});new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(grid);window.addEventListener('resize',draw);setInterval(()=>{if(visible&&!paused&&!document.hidden&&Date.now()>hold&&!(matchMedia('(hover: hover)').matches&&grid.matches(':hover'))&&!grid.contains(document.activeElement))step(1)},4200);draw()})();</script><script>(()=>{const wall=document.querySelector('.project-wall');if(!wall)return;const cards=[...wall.querySelectorAll('article')],detail=document.querySelector('.project-detail');function select(i){cards.forEach((c,j)=>{c.classList.toggle('selected',i===j);c.setAttribute('aria-pressed',String(i===j))});const c=cards[i];detail.replaceChildren();const label=document.createElement('small');label.textContent='SELECTED PROJECT / '+String(i+1).padStart(2,'0');const title=document.createElement('h3');title.textContent=c.querySelector('h3').textContent;const copy=document.createElement('p');copy.textContent=[...c.querySelectorAll('p,strong')].map(x=>x.textContent).join(' · ');detail.append(label,title,copy)}cards.forEach((c,i)=>{c.dataset.number='PROJECT '+String(i+1).padStart(2,'0');c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('click',()=>select(i));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}})});select(0)})();</script><script>(()=>{const root=document.getElementById('work-glimpse');if(!root)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;root.querySelectorAll('.work-wall-window').forEach(win=>{const track=win.querySelector('.work-wall-track'),set=track.firstElementChild;let period=0,pos=0,last=0,drag=null,visible=true;const dir=Number(win.dataset.direction);function measure(){const w=set.getBoundingClientRect().width;if(w>0){pos=period?pos/period*w:dir<0?w/2:0;period=w;paint()}}function paint(){if(!period)return;pos=((pos%period)+period)%period;track.style.transform='translate3d('+(-pos)+'px,0,0)'}function tick(now){const dt=last?Math.min(now-last,50):0;last=now;if(visible&&!drag&&!reduced){pos+=dt*.045*dir;paint()}requestAnimationFrame(tick)}new ResizeObserver(measure).observe(set);if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(win);win.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,pos};win.setPointerCapture(e.pointerId);win.classList.add('dragging')});win.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){pos=drag.pos+drag.x-e.clientX;paint()}});function end(){drag=null;win.classList.remove('dragging')}win.addEventListener('pointerup',end);win.addEventListener('pointercancel',end);win.addEventListener('lostpointercapture',end);win.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pos+=(e.key==='ArrowRight'?1:-1)*200;paint()}});win.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();pos+=e.deltaX;paint()}},{passive:false});measure();requestAnimationFrame(tick)})})();</script><script>
-(()=>{const videos=[...document.querySelectorAll('#video-portfolio video')];if(!videos.length||!('IntersectionObserver' in window))return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');const state=new Map(videos.map(v=>[v,{visible:false,manualPause:false,autoPause:false}]));
-function sync(v){const s=state.get(v);const full=document.fullscreenElement===v||v.webkitDisplayingFullscreen;if((!s.visible||document.hidden)&&!full){if(!v.paused){s.autoPause=true;v.pause()}return}if(!reduced.matches&&!s.manualPause&&v.muted&&v.paused)v.play().catch(()=>{})}
-videos.forEach(v=>{v.addEventListener('pause',()=>{const s=state.get(v);if(s.autoPause)s.autoPause=false;else s.manualPause=true});v.addEventListener('play',()=>{state.get(v).manualPause=false});v.addEventListener('volumechange',()=>{if(!v.muted)videos.forEach(other=>{if(other!==v&&!other.muted)other.muted=true})})});
-const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{state.get(e.target).visible=e.intersectionRatio>=.45;sync(e.target)})},{threshold:[0,.45,1]});videos.forEach(v=>observer.observe(v));document.addEventListener('visibilitychange',()=>videos.forEach(sync));reduced.addEventListener('change',()=>{if(reduced.matches)videos.forEach(v=>{if(!v.paused&&v.muted){state.get(v).autoPause=true;v.pause()}});else videos.forEach(sync)});
+(()=>{
+  const root=document.getElementById('video-portfolio');if(!root)return;
+  const track=root.querySelector('.vp-reels'),dots=root.querySelector('.vp-pagination'),hint=root.querySelector('.vp-slider-hint');
+  const cards=[...track.querySelectorAll('.vp-reel')],videos=cards.map(c=>c.querySelector('video')),reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:520px)');
+  if(!cards.length)return;
+  let targets=[],active=0,raf=0;
+  const state=new Map(videos.map(v=>[v,{visible:false,manualPause:false,autoPause:false}]));
+  function scrollToSlide(i){if(!targets.length)return;const n=(i+targets.length)%targets.length;track.scrollTo({left:targets[n].left,behavior:reduced.matches?'auto':'smooth'})}
+  function updateActive(){raf=0;if(!targets.length)return;active=targets.reduce((best,t,i)=>Math.abs(t.left-track.scrollLeft)<Math.abs(targets[best].left-track.scrollLeft)?i:best,0);[...dots.children].forEach((b,i)=>{if(i===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+  function measure(){
+    const max=Math.max(0,track.scrollWidth-track.clientWidth),origin=cards[0].offsetLeft;
+    targets=[];
+    cards.forEach((c,i)=>{const left=Math.max(0,Math.min(max,c.offsetLeft-origin));if(!targets.length||Math.abs(left-targets[targets.length-1].left)>2)targets.push({left,index:i})});
+    dots.replaceChildren();targets.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','View video slide '+(i+1)+' of '+targets.length);b.addEventListener('click',()=>scrollToSlide(i));dots.append(b)});
+    dots.hidden=hint.hidden=targets.length<2;
+    videos.forEach(v=>{v.loop=!mobile.matches||targets.length<2});
+    updateActive()
+  }
+  track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(updateActive)},{passive:true});
+  track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();scrollToSlide(active+(e.key==='ArrowLeft'?-1:1))}});
+  function sync(v){const s=state.get(v),full=document.fullscreenElement===v||v.webkitDisplayingFullscreen;if((!s.visible||document.hidden)&&!full){if(!v.paused){s.autoPause=true;v.pause()}return}if(!reduced.matches&&!s.manualPause&&v.muted&&v.paused&&!v.ended)v.play().catch(()=>{})}
+  videos.forEach((v,i)=>{
+    v.addEventListener('pause',()=>{const s=state.get(v);if(s.autoPause)s.autoPause=false;else if(!v.ended)s.manualPause=true});
+    v.addEventListener('play',()=>{state.get(v).manualPause=false});
+    v.addEventListener('volumechange',()=>{if(!v.muted)videos.forEach(other=>{if(other!==v&&!other.muted)other.muted=true})});
+    v.addEventListener('ended',()=>{
+      if(!mobile.matches||targets.length<2||reduced.matches||document.hidden||!state.get(v).visible||document.fullscreenElement||v.webkitDisplayingFullscreen)return;
+      const index=targets.findIndex(t=>t.index===i);if(index<0)return;
+      v.currentTime=0;
+      scrollToSlide(index+1)
+    });
+  });
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{state.get(e.target).visible=e.intersectionRatio>=.6;sync(e.target)})},{threshold:[0,.6,1]});videos.forEach(v=>observer.observe(v));}
+  document.addEventListener('visibilitychange',()=>videos.forEach(sync));
+  reduced.addEventListener('change',()=>{if(reduced.matches)videos.forEach(v=>{if(!v.paused&&v.muted){state.get(v).autoPause=true;v.pause()}});else videos.forEach(sync)});
+  mobile.addEventListener('change',measure);if('ResizeObserver' in window)new ResizeObserver(measure).observe(track);else window.addEventListener('resize',measure);
+  measure()
 })();
 </script></body></html>
